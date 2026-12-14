@@ -9,7 +9,7 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...core.db import get_db
-from ...core.errors import ResourceNotFoundError
+from ...core.errors import BaseAppError, InvalidAmountError, ResourceNotFoundError
 from ...models.account_model import Account
 from ...schemas.transaction_schemas import TransferCreate
 from ...services.transaction_service import TransactionService
@@ -69,9 +69,13 @@ async def get_balance(operation, current_user: dict, db: AsyncSession) -> str:
 
 async def transfer_funds(operation, current_user: dict, db: AsyncSession) -> str:
     """Handle TransferFunds from the caller's own account."""
+    amount_cents = int(_child_text(operation, "AmountCents") or "0")
+    if amount_cents <= 0:
+        raise InvalidAmountError(amount_cents)
+
     transfer = TransferCreate(
         to_account_number=_child_text(operation, "ToAccountNumber") or "",
-        amount_cents=int(_child_text(operation, "AmountCents") or "0"),
+        amount_cents=amount_cents,
         meta={"reference": _child_text(operation, "Reference"), "channel": "soap"},
     )
     result = await TransactionService(db).transfer_funds_for_user(transfer, current_user["user_id"])
@@ -144,5 +148,7 @@ async def payments_soap(
         result = await handler(operation, current_user, db)
     except ResourceNotFoundError as e:
         return _fault("Client", str(e), 404)
+    except (BaseAppError, ValueError) as e:
+        return _fault("Client", str(e), 400)
 
     return Response(_envelope(result), media_type=SOAP_CONTENT_TYPE)
