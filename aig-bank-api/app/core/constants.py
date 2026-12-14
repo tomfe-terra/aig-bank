@@ -149,6 +149,10 @@ OPENAPI_TAGS = [
 
 API_PREFIX = "/api/v1"
 
+PARTNER_API_PREFIX = "/partner/v2"
+
+ASSISTANT_MOUNT_PATH = "/agents"
+
 LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 
 

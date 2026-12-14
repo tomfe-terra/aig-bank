@@ -7,6 +7,7 @@ import logging
 
 from fastapi import FastAPI
 
+from ..assistant.banking_mcp import banking_mcp
 from ..utils.background_tasks import background_runner
 from .db import create_tables, init_db, seed_bank_capital_account, seed_default_users
 
@@ -32,7 +33,9 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     background_task = asyncio.create_task(background_runner.start())
     logger.info("Background task runner started for automatic loan repayments")
 
-    yield
+    async with banking_mcp.session_manager.run():
+        logger.info("Assistant MCP session manager started")
+        yield
 
     logger.info("Shutting down AIG Bank API")
     await background_runner.stop()

@@ -48,3 +48,5 @@ htmlcov/
 .env
 .env.local
 .env.test
+# Generated gRPC stubs (make proto)
+app/rpc/gen/

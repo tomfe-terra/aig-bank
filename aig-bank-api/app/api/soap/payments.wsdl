@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="PaymentsService"
+  targetNamespace="urn:aigbank:payments:v1"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="urn:aigbank:payments:v1"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="urn:aigbank:payments:v1" elementFormDefault="qualified">
+      <xsd:element name="GetBalance">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AccountNumber" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetBalanceResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="AccountNumber" type="xsd:string"/>
+            <xsd:element name="BalanceCents" type="xsd:long"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="TransferFunds">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ToAccountNumber" type="xsd:string"/>
+            <xsd:element name="AmountCents" type="xsd:long"/>
+            <xsd:element name="Reference" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="TransferFundsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="TransactionId" type="xsd:string"/>
+            <xsd:element name="BalanceCents" type="xsd:long"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPaymentHistory">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Reference" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPaymentHistoryResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Payment" maxOccurs="unbounded" minOccurs="0">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="TransactionId" type="xsd:string"/>
+                  <xsd:element name="Type" type="xsd:string"/>
+                  <xsd:element name="AmountCents" type="xsd:long"/>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="GetBalanceRequest"><part name="parameters" element="tns:GetBalance"/></message>
+  <message name="GetBalanceResponse"><part name="parameters" element="tns:GetBalanceResponse"/></message>
+  <message name="TransferFundsRequest"><part name="parameters" element="tns:TransferFunds"/></message>
+  <message name="TransferFundsResponse"><part name="parameters" element="tns:TransferFundsResponse"/></message>
+  <message name="GetPaymentHistoryRequest"><part name="parameters" element="tns:GetPaymentHistory"/></message>
+  <message name="GetPaymentHistoryResponse"><part name="parameters" element="tns:GetPaymentHistoryResponse"/></message>
+
+  <portType name="PaymentsPortType">
+    <operation name="GetBalance">
+      <input message="tns:GetBalanceRequest"/>
+      <output message="tns:GetBalanceResponse"/>
+    </operation>
+    <operation name="TransferFunds">
+      <input message="tns:TransferFundsRequest"/>
+      <output message="tns:TransferFundsResponse"/>
+    </operation>
+    <operation name="GetPaymentHistory">
+      <input message="tns:GetPaymentHistoryRequest"/>
+      <output message="tns:GetPaymentHistoryResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="PaymentsBinding" type="tns:PaymentsPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetBalance">
+      <soap:operation soapAction="urn:aigbank:payments:v1#GetBalance"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="TransferFunds">
+      <soap:operation soapAction="urn:aigbank:payments:v1#TransferFunds"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="GetPaymentHistory">
+      <soap:operation soapAction="urn:aigbank:payments:v1#GetPaymentHistory"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="PaymentsService">
+    <port name="PaymentsPort" binding="tns:PaymentsBinding">
+      <soap:address location="https://api.example.com/soap/payments"/>
+    </port>
+  </service>
+</definitions>
