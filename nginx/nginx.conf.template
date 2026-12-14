@@ -1,7 +1,7 @@
 
 server {
     listen 80;
-    server_name app.${DOMAIN} api.${DOMAIN} pay.${DOMAIN};
+    server_name app.${DOMAIN} api.${DOMAIN} pay.${DOMAIN} grpc.${DOMAIN};
 
     return 301 https://$host$request_uri;
 }
@@ -74,5 +74,19 @@ server {
         resolver 127.0.0.11 ipv6=off;
         proxy_pass http://aig-ui$1;
         proxy_redirect off;
+    }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name grpc.${DOMAIN};
+
+    include /etc/nginx/includes/ssl-common.conf;
+
+    location / {
+        grpc_pass grpc://aig-bank-grpc:50051;
+        grpc_set_header X-Real-IP $remote_addr;
+        grpc_read_timeout 60s;
     }
 }

@@ -45,6 +45,29 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+  aig-bank-grpc:
+    build:
+      context: ./aig-bank-api
+      dockerfile: Dockerfile
+    container_name: aig-bank-grpc
+    restart: unless-stopped
+    command: ["python", "-m", "app.rpc.server"]
+    expose:
+      - "50051"
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      AES_KEY: ${AES_KEY}
+      HMAC_KEY: ${HMAC_KEY}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      GRPC_PORT: 50051
+    depends_on:
+      postgres:
+        condition: service_healthy
+      aig-bank-api:
+        condition: service_started
+    networks:
+      - aig-bank-network
   aig-ui:
     build:
       context: ./aig-ui
@@ -112,6 +135,7 @@ services:
     depends_on:
       - aig-ui
       - aig-bank-api
+      - aig-bank-grpc
       - aig-pay
     networks:
       - aig-bank-network

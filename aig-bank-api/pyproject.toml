@@ -29,7 +29,10 @@ dependencies = [
   "strawberry-graphql[fastapi]>=0.240",
   "defusedxml>=0.7",
   "lxml>=5",
-  "mcp>=2"
+  "mcp>=2",
+  "grpcio>=1.66",
+  "grpcio-tools>=1.66",
+  "protobuf>=5"
 ]
 
 [project.optional-dependencies]

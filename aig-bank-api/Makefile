@@ -6,13 +6,15 @@ PIP := $(BIN)/pip
 PY := $(BIN)/python
 UVICORN := $(BIN)/uvicorn
 
-.PHONY: help setup install dev seed lint fmt type test test-unit test-e2e clean coverage
+.PHONY: help setup install dev grpc proto seed lint fmt type test test-unit test-e2e clean coverage
 
 help:
 	@echo "Targets:"
 	@echo "  setup          Create venv and install dev deps"
 	@echo "  install        Install project (editable) + optional extras"
 	@echo "  dev            Start API with reload"
+	@echo "  proto          Generate gRPC stubs from proto/"
+	@echo "  grpc           Start the gRPC server"
 	@echo "  seed           Seed dev data"
 	@echo "  lint           Ruff (lint) + Black (check)"
 	@echo "  fmt            Black (format) + Ruff (fix)"
@@ -34,6 +36,12 @@ install:
 
 dev:
 	$(UVICORN) app.main:app --reload --host $${APP_HOST:-0.0.0.0} --port $${APP_PORT:-8000}
+
+proto:
+	PATH=$(abspath $(BIN)):$$PATH sh scripts/generate_grpc_stubs.sh
+
+grpc: proto
+	$(PY) -m app.rpc.server
 
 fmt:
 	$(BIN)/ruff check . --fix

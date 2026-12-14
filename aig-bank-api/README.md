@@ -35,6 +35,23 @@ Runs on `http://localhost:8000`
 - Swagger UI: `/docs`
 - ReDoc: `/redoc`
 
+## Other API Surfaces
+
+- GraphQL: `POST /graphql` (Strawberry, Bearer auth)
+- SOAP payments: `POST /soap/payments`, WSDL at `GET /soap/payments`
+- XML: `POST /api/v1/xml/statements`, `POST /api/v1/xml/account-verification`
+- MCP (streamable HTTP): `POST /agents/mcp`
+- WebSocket: `/ws/support-chat/{room_id}`, `/ws/notifications`, `/ws/accounts/{account_id}/balance` (`?token=<access token>`)
+- Partner REST: `/partner/v2/...`
+- gRPC: `aigbank.v1.AccountService` and `aigbank.v1.PaymentService` from `proto/aigbank/v1/banking.proto`, port 50051
+
+The gRPC stubs are generated, not committed. Generate them, then start the server:
+
+```bash
+make proto   # or: sh scripts/generate_grpc_stubs.sh
+python -m app.rpc.server
+```
+
 ## Docker
 
 ```bash
