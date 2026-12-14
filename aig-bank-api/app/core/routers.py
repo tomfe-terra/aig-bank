@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from ..api.lending.lending_router import router as lending_router
 from ..api.partner.partner_router import router as partner_router
+from ..api.realtime.ws_router import router as realtime_router
 from ..api.routers.admin_router import router as admin_router
 from ..api.routers.api_keys_router import router as api_keys_router
 from ..api.routers.auth_router import router as auth_router
@@ -50,3 +51,5 @@ def setup_routers(app: FastAPI, api_prefix: str) -> None:
     app.include_router(graphql_router, tags=["GraphQL"])
 
     app.include_router(soap_payments_router)
+
+    app.include_router(realtime_router)
