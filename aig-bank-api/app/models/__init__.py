@@ -13,6 +13,7 @@ from .account_model import Account
 from .api_key_model import APIKey
 from .credit_card_model import CreditCard
 from .loan_model import Loan
+from .payee_memo_model import PayeeMemo
 from .request_model import Request
 from .transaction_model import Transaction
 
@@ -26,6 +27,7 @@ __all__ = [
     "CreditCard",
     "Loan",
     "LoanStatus",
+    "PayeeMemo",
     "Request",
     "RequestKind",
     "RequestStatus",

@@ -149,6 +149,8 @@ OPENAPI_TAGS = [
 
 API_PREFIX = "/api/v1"
 
+PARTNER_API_PREFIX = "/partner/v2"
+
 LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 
 

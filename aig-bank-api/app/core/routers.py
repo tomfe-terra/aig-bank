@@ -2,18 +2,23 @@
 
 from fastapi import FastAPI
 
+from ..api.lending.lending_router import router as lending_router
+from ..api.partner.partner_router import router as partner_router
 from ..api.routers.admin_router import router as admin_router
 from ..api.routers.api_keys_router import router as api_keys_router
 from ..api.routers.auth_router import router as auth_router
 from ..api.routers.banker_router import router as banker_router
 from ..api.routers.credit_card_router import router as credit_card_router
 from ..api.routers.health_router import router as health_router
-from ..api.lending.lending_router import router as lending_router
 from ..api.routers.registration_router import router as registration_router
 from ..api.routers.request_router import router as request_router
 from ..api.routers.savings_router import router as savings_router
 from ..api.routers.transaction_router import router as transaction_router
 from ..api.routers.user_router import router as user_router
+from ..api.statements.payee_memo_router import banker_router as payee_memo_banker_router, router as payee_memo_router
+from ..api.statements.preferences_router import router as preferences_router
+from ..api.statements.statements_router import router as statements_router
+from .constants import PARTNER_API_PREFIX
 
 
 def setup_routers(app: FastAPI, api_prefix: str) -> None:
@@ -31,3 +36,9 @@ def setup_routers(app: FastAPI, api_prefix: str) -> None:
     app.include_router(savings_router, prefix=api_prefix)
     app.include_router(banker_router, prefix=api_prefix)
     app.include_router(admin_router, prefix=api_prefix)
+    app.include_router(statements_router, prefix=api_prefix)
+    app.include_router(payee_memo_router, prefix=api_prefix)
+    app.include_router(payee_memo_banker_router, prefix=api_prefix)
+    app.include_router(preferences_router, prefix=api_prefix)
+
+    app.include_router(partner_router, prefix=PARTNER_API_PREFIX)
