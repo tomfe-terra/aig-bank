@@ -26,7 +26,8 @@ dependencies = [
   "pyotp",
   "asyncpg",
   "pillow>=10.0.0",
-  "strawberry-graphql[fastapi]>=0.240"
+  "strawberry-graphql[fastapi]>=0.240",
+  "defusedxml>=0.7"
 ]
 
 [project.optional-dependencies]
