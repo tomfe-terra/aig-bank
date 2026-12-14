@@ -27,7 +27,8 @@ dependencies = [
   "asyncpg",
   "pillow>=10.0.0",
   "strawberry-graphql[fastapi]>=0.240",
-  "defusedxml>=0.7"
+  "defusedxml>=0.7",
+  "lxml>=5"
 ]
 
 [project.optional-dependencies]
