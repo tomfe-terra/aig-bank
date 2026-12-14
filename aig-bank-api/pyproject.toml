@@ -28,7 +28,8 @@ dependencies = [
   "pillow>=10.0.0",
   "strawberry-graphql[fastapi]>=0.240",
   "defusedxml>=0.7",
-  "lxml>=5"
+  "lxml>=5",
+  "mcp>=2"
 ]
 
 [project.optional-dependencies]

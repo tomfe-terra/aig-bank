@@ -2,12 +2,14 @@
 
 from fastapi import FastAPI
 
+from ..assistant.banking_mcp import create_mcp_app
 from .config import settings
 from .constants import (
     API_PREFIX,
     APP_DESCRIPTION,
     APP_NAME,
     APP_VERSION,
+    ASSISTANT_MOUNT_PATH,
     ENABLE_FORM_TO_JSON_MIDDLEWARE,
     FORM_TO_JSON_PATH_PREFIXES,
     OPENAPI_TAGS,
@@ -40,6 +42,8 @@ def create_app() -> FastAPI:
     )
 
     setup_routers(app, API_PREFIX)
+
+    app.mount(ASSISTANT_MOUNT_PATH, create_mcp_app())
 
     setup_middlewares(
         app,
