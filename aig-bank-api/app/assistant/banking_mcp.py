@@ -54,7 +54,8 @@ def lookup_fx_rate(base: str, quote: str) -> dict:
 async def get_account_summary(account_number: str) -> dict:
     """Return the holder and balance of an account."""
     async with async_session() as session:
-        row = (await session.execute(select(Account, User).join(User, User.id == Account.user_id).where(Account.number == account_number))).first()
+        query = select(Account, User).join(User, User.id == Account.user_id).where(Account.number == account_number)
+        row = (await session.execute(query)).first()
 
     if not row:
         return {"account_number": account_number, "found": False}

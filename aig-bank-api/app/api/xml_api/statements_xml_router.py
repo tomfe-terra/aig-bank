@@ -55,11 +55,8 @@ async def export_statement_xml(
     if not account or account.number != account_number:
         return _xml_error(f"Account {account_number} is not available for export", 404)
 
-    transactions = (
-        (await db.execute(select(Transaction).where(Transaction.account_id == account.id).order_by(Transaction.created_at.desc()).limit(200)))
-        .scalars()
-        .all()
-    )
+    statement_query = select(Transaction).where(Transaction.account_id == account.id).order_by(Transaction.created_at.desc()).limit(200)
+    transactions = (await db.execute(statement_query)).scalars().all()
     lines = "".join(
         f"<Line><Id>{escape(tx.id)}</Id><Type>{escape(tx.type)}</Type><AmountCents>{tx.amount_cents}</AmountCents></Line>"
         for tx in transactions
