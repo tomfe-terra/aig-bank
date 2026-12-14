@@ -9,6 +9,7 @@ from ..core.enums import (
     TransactionType,
     UserRole,
 )
+from .account_limit_model import AccountLimit
 from .account_model import Account
 from .api_key_model import APIKey
 from .credit_card_model import CreditCard
@@ -22,6 +23,7 @@ from .user_model import User
 __all__ = [
     "APIKey",
     "Account",
+    "AccountLimit",
     "CardBrand",
     "CardStatus",
     "CreditCard",

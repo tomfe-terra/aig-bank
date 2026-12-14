@@ -25,7 +25,8 @@ dependencies = [
   "python-multipart",
   "pyotp",
   "asyncpg",
-  "pillow>=10.0.0"
+  "pillow>=10.0.0",
+  "strawberry-graphql[fastapi]>=0.240"
 ]
 
 [project.optional-dependencies]

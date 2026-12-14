@@ -10,3 +10,4 @@ export * from './banker'
 export * from './admin'
 export * from './savingsPlans'
 
+export * from './accountInsights'

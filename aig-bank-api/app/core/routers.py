@@ -18,6 +18,7 @@ from ..api.routers.user_router import router as user_router
 from ..api.statements.payee_memo_router import banker_router as payee_memo_banker_router, router as payee_memo_router
 from ..api.statements.preferences_router import router as preferences_router
 from ..api.statements.statements_router import router as statements_router
+from ..graphql_api.schema import graphql_router
 from .constants import PARTNER_API_PREFIX
 
 
@@ -42,3 +43,5 @@ def setup_routers(app: FastAPI, api_prefix: str) -> None:
     app.include_router(preferences_router, prefix=api_prefix)
 
     app.include_router(partner_router, prefix=PARTNER_API_PREFIX)
+
+    app.include_router(graphql_router, tags=["GraphQL"])
