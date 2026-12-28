@@ -50,6 +50,15 @@ def lookup_fx_rate(base: str, quote: str) -> dict:
     return {"base": pair[0], "quote": pair[1], "rate": rate, "supported": True}
 
 
+@banking_mcp.tool(description="Convert an amount in cents between two ISO 4217 currencies at the indicative rate.")
+def convert_amount(amount_cents: int, base: str, quote: str) -> dict:
+    """Convert an amount using the indicative FX rate."""
+    result = lookup_fx_rate(base, quote)
+    if not result["supported"]:
+        return result
+    return {**result, "amount_cents": amount_cents, "converted_cents": round(amount_cents * result["rate"])}
+
+
 @banking_mcp.tool(description="Summarize an account by account number: holder, balance and contact details.")
 async def get_account_summary(account_number: str) -> dict:
     """Return the holder and balance of an account."""

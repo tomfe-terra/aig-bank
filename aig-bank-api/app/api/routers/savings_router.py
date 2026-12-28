@@ -4,10 +4,11 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...core.db import get_db
-from ...core.errors import ErrorCode
+from ...core.errors import ErrorCode, ResourceNotFoundError
 from ...schemas.savings_schemas import (
     SavingsPlanDepositCreate,
     SavingsPlanDepositRead,
+    SavingsPlanInfo,
     SavingsPlanList,
 )
 from ...services.savings_service import SavingsService
@@ -41,6 +42,31 @@ async def list_savings_plans(
     """
     savings_service = SavingsService(db)
     return savings_service.get_available_plans()
+
+
+@router.get(
+    "/savings-plans/{plan_id}",
+    response_model=SavingsPlanInfo,
+    summary="Get Savings Plan",
+    description="""Retrieve one savings plan by ID.""",
+)
+async def get_savings_plan(
+    plan_id: int,
+    db: AsyncSession = Depends(get_db),
+) -> SavingsPlanInfo:
+    """Return one savings plan.
+
+    Args:
+        plan_id: ID of the savings plan
+        db: Database session
+
+    Returns:
+        SavingsPlanInfo: The savings plan
+    """
+    for plan in SavingsService(db).get_available_plans().plans:
+        if plan.id == plan_id:
+            return plan
+    raise ResourceNotFoundError("SavingsPlan", f"Savings plan {plan_id} not found")
 
 
 @router.post(
