@@ -99,6 +99,13 @@ class Query:
         ]
 
     @strawberry.field
+    async def total_balance_cents(self, info: Info[GraphQLContext, None]) -> int:
+        """Return the combined balance of the caller's accounts."""
+        user_id = info.context.current_user["user_id"]
+        total = await info.context.db.scalar(select(func.sum(Account.balance_cents)).where(Account.user_id == user_id))
+        return int(total or 0)
+
+    @strawberry.field
     async def search_payees(self, info: Info[GraphQLContext, None], term: str) -> list[PayeeMatch]:
         """Search the caller's payees by memo text."""
         user_id = info.context.current_user["user_id"]

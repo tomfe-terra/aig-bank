@@ -23,6 +23,8 @@ class AccountServicer(banking_pb2_grpc.AccountServiceServicer):
     async def GetAccount(self, request: banking_pb2.GetAccountRequest, context: aio.ServicerContext) -> banking_pb2.Account:
         """Return one of the caller's accounts."""
         user = await authenticate(context)
+        if not request.account_id:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "account_id is required")
 
         async with async_session() as db:
             account = await db.get(Account, request.account_id)
